@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine Rodrigo - Oficial</title>
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; margin: 0; padding-bottom: 20px; }
+        header { text-align: center; padding: 15px; background: #111; border-bottom: 2px solid #e50914; }
+        h1 { color: #e50914; margin: 0; font-size: 20px; text-transform: uppercase; }
+        
+        .container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px; }
+        .card { background: #141414; border-radius: 8px; overflow: hidden; border: 1px solid #333; display: flex; flex-direction: column; }
+        .card img { width: 100%; height: 230px; object-fit: cover; background: #222; }
+        .card h3 { font-size: 13px; padding: 10px; margin: 0; height: 35px; overflow: hidden; }
+        
+        /* Botão de destaque para o filme funcional */
+        .btn-assistir { width: 100%; padding: 15px; background: #e50914; border: none; color: #fff; font-weight: bold; cursor: pointer; text-decoration: none; text-align: center; font-size: 14px; }
+        .btn-api { width: 100%; padding: 12px; background: #333; border: none; color: #888; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎬 CINE RODRIGO</h1>
+</header>
+
+<div class="container" id="lista">
+    <div class="card" style="border: 2px solid #e50914;">
+        <img src="https://www.themoviedb.org/t/p/w500/9SAt8p20C4uP2Lq30A1pbeH5nO8.jpg">
+        <h3>Need For Speed: O Filme</h3>
+        <button class="btn-assistir" onclick="window.location.href='https://www.youtube.com/watch?v=YR7m_Y_uN-k'">▶ ASSISTIR NO CELULAR</button>
+    </div>
+</div>
+
+<script>
+    const API_KEY = "1fe79bd560fe1a17c8fcf85d14217477";
+    const IMG_TMDB = "https://image.tmdb.org/t/p/w500";
+
+    async function carregarAPI() {
+        try {
+            const res = await fetch(`https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=pt-BR`);
+            const data = await res.json();
+            const lista = document.getElementById('lista');
+
+            data.results.forEach(f => {
+                if(f.poster_path) {
+                    lista.innerHTML += `
+                        <div class="card">
+                            <img src="${IMG_TMDB + f.poster_path}">
+                            <h3>${f.title}</h3>
+                            <button class="btn-api">INDISPONÍVEL</button>
+                        </div>
+                    `;
+                }
+            });
+        } catch (e) { console.error("Erro API"); }
+    }
+
+    carregarAPI();
+</script>
+</body>
+</html>
